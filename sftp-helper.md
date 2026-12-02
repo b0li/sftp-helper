@@ -129,6 +129,7 @@ The extension reads the same `.vscode/sftp.json` as the Natizyskunk SFTP extensi
 | 2.8.0 | Rename via keyboard (F2) when the tree is focused; rename falls back to the tree selection when invoked without an item |
 | 2.9.0 | Connection stays alive: SSH keepalive on SFTP + app-level keepalive ping timer (`sftpHelper.keepAliveInterval`, default 30s), silent auto-reconnect on a dropped connection in the tree (one retry before showing an error), optional `sftpHelper.autoRefreshInterval` (default 0/off). No more manual refresh after idle. |
 | 2.10.0 | Enter opens the selected file (via editLocal) when the tree is focused; folders keep their native expand/collapse (list.toggleExpand) |
+| 2.11.0 | "Download to…" remembers the last chosen local folder (globalState) and opens the picker there instead of always starting in the project |
 
 ## TODOs / Known Issues
 

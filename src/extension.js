@@ -599,16 +599,27 @@ function activate(context) {
         : (item ? [item] : (treeView.selection || []));
       if (items.length === 0) return;
 
+      // Start the dialog in the last-used download folder (if it still exists)
+      const lastDir = context.globalState.get('sftpHelper.lastDownloadDir');
+      let defaultUri;
+      if (lastDir && fs.existsSync(lastDir)) {
+        defaultUri = vscode.Uri.file(lastDir);
+      }
+
       // Ask for the local destination folder
       const destUris = await vscode.window.showOpenDialog({
         canSelectMany: false,
         canSelectFolders: true,
         canSelectFiles: false,
         openLabel: 'Download Here',
+        defaultUri,
       });
       if (!destUris || destUris.length === 0) return;
 
       const destRoot = destUris[0].fsPath;
+
+      // Remember this folder for next time
+      context.globalState.update('sftpHelper.lastDownloadDir', destRoot);
 
       try {
         const conn = await createConnection();
